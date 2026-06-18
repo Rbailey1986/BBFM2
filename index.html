@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="view-transition" content="same-origin">
+  <title>BLACK BUDDHA FM | Bass Culture. Black Britain.</title>
+
+  <!-- Primary SEO Meta Tags -->
+  <meta name="description"
+    content="Black Buddha FM is a pirate radio archive preserving and documenting Black British music culture from Jungle and Drum & Bass to UK Garage, Grime, Dubstep, and beyond.">
+  <meta name="keywords"
+    content="pirate radio, black british music, bass culture, jungle, drum and bass, uk garage, grime, dubstep, uk drill, afroswing">
+  <link rel="canonical" href="https://blackbuddhafm.com/">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://blackbuddhafm.com/">
+  <meta property="og:title" content="BLACK BUDDHA FM | Bass Culture. Black Britain.">
+  <meta property="og:description"
+    content="A pirate radio archive documenting the sounds, stories and movements that shaped Black British music culture.">
+  <meta property="og:image" content="https://blackbuddhafm.com/images/logo.webp">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://blackbuddhafm.com/">
+  <meta property="twitter:title" content="BLACK BUDDHA FM | Bass Culture. Black Britain.">
+  <meta property="twitter:description"
+    content="A pirate radio archive documenting the sounds, stories and movements that shaped Black British music culture.">
+  <meta property="twitter:image" content="https://blackbuddhafm.com/images/logo.webp">
+
+  <!-- Crisp Vector SVG Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23000%22 stroke=%22%23ff00ff%22 stroke-width=%224%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2250%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22%2339FF14%22>BB</text></svg>">
+
+  <!-- RadioStation Structured JSON-LD Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "RadioStation",
+    "name": "BLACK BUDDHA FM",
+    "url": "https://blackbuddhafm.com/",
+    "image": "https://blackbuddhafm.com/images/logo.webp",
+    "description": "A pirate radio archive documenting the sounds, stories and movements that shaped Black British music culture.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "London",
+      "addressCountry": "GB"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "51.5074",
+      "longitude": "-0.1278"
+    },
+    "broadcastingFrequency": "88.9 FM",
+    "areaServed": "London, United Kingdom"
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Hanken+Grotesk:wght@400;500;700&family=Bebas+Neue&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="critical.css?v=1.1">
+  <link rel="preload" href="styles.css?v=1.6" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet" href="styles.css?v=1.6">
+  </noscript>
+</head>
+
+<body class="theme-ep01 splash-active">
+  <div class="crt"></div>
+
+  <!-- SPLASH SCREEN OVERLAY -->
+  <div id="splash-screen" class="splash-screen">
+    <div class="splash-overlay"></div>
+    <div class="splash-content">
+      <button class="splash-btn" onclick="enterStation();" aria-label="Enter Broadcast Transmission">
+        <span class="btn-cap">ENTER TRANSMISSION</span>
+      </button>
+      <p class="splash-sub">WARNING: HIGH VOLTAGE BASS RELAYS ACTIVE</p>
+    </div>
+  </div>
+
+  <script>
+    function enterStation() {
+      const splash = document.getElementById('splash-screen');
+      if (!splash) return;
+
+      splash.classList.add('fade-out');
+      document.body.classList.remove('splash-active');
+
+      // Try to initialize and play radio
+      if (typeof window.playPart === 'function') {
+        window.playPart(window.currentPart || 1);
+        if (window.audioCtx && window.staticGain) {
+          try {
+            const t = window.audioCtx.currentTime;
+            window.staticGain.gain.setValueAtTime(0.4, t);
+            window.staticGain.gain.exponentialRampToValueAtTime(0.01, t + 0.5);
+          } catch (e) {
+            console.warn(e);
+          }
+        }
+      } else {
+        // Flag to play when player.js loads
+        window.shouldAutoPlayOnLoad = true;
+      }
+
+      setTimeout(() => {
+        splash.remove();
+      }, 800);
+    }
+  </script>
+
+  <!-- TICKER -->
+  <div class="ticker-bar">
+    <div class="on-air-lamp">ON AIR</div>
+    <div class="ticker-pill">
+      <span class="dot-gold"></span>
+      <span class="ticker-genre-text" id="ticker-genre">JUNGLE</span>
+    </div>
+    <div class="ticker-scroll">
+      <div class="ticker-inner" id="ticker">
+        <span>★</span> LIVE ON 88.9 FM (LDN) &nbsp; <span>★</span> BLACK BUDDHA FM &nbsp; <span>★</span> PIRATE RADIO.
+        BASS CULTURE.
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="logo-block">
+        <span class="logo-name">BLACK BUDDHA FM</span>
+        <span class="logo-sub">PIRATE BROADCASTING 24/7</span>
+      </div>
+      <nav id="main-nav" class="desktop-nav">
+        <a href="index.html">Home</a>
+        <a href="#player">Mixes</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#archive">Archive</a>
+      </nav>
+      <div class="header-right">
+        <div class="signal-badge">
+          <span class="flicker"></span>
+          <span id="signal-badge-text">SIGNAL: 88.9 FM</span>
+        </div>
+        <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false"
+          aria-controls="mobile-drawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <a href="index.html" class="mobile-drawer-link">Home</a>
+      <a href="#player" class="mobile-drawer-link">Mixes</a>
+      <a href="#timeline" class="mobile-drawer-link">Timeline</a>
+      <a href="#archive" class="mobile-drawer-link">Archive</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO SECTION (WITH CASSETTE PLAYER) -->
+    <section class="hero" id="player">
+      <div class="hero-left">
+        <p class="hero-tagline">Preserving Black British Music Culture</p>
+        <h1 class="hero-title">BLACK<br><em>BUDDHA</em><br>FM</h1>
+        <p class="hero-desc">A living archive documenting the sounds, stories and movements that shaped Black British
+          music culture.</p>
+        <button class="btn-primary" id="hero-play-btn"
+          onclick="initAudio(); if(window.audioCtx) window.audioCtx.resume(); animateTunerTo(88.9);"
+          style="width: fit-content;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          LISTEN NOW
+        </button>
+        <span class="hero-live-badge">LIVE FROM LONDON</span>
+      </div>
+    </section>
+
+    <!-- TAPE ARCHIVE + PIRATE FREQUENCIES -->
+    <div class="two-col" id="archive">
+      <!-- TAPE ARCHIVE -->
+      <section class="tape-archive">
+        <div class="section-header-custom">
+          <span class="section-title-custom">Tape Archive / Mixes</span>
+        </div>
+
+        <div class="tape-shelf-container">
+          <!-- Shelf Level 1 -->
+          <div class="shelf-level">
+            <div class="tape-shelf-row" id="cards-grid-1"></div>
+            <div class="shelf-ledge"></div>
+          </div>
+
+          <!-- Shelf Level 2 -->
+          <div class="shelf-level">
+            <div class="tape-shelf-row" id="cards-grid-2"></div>
+            <div class="shelf-ledge"></div>
+          </div>
+        </div>
+
+        <!-- Hidden cards-grid for player.js to build tape nodes first -->
+        <div id="cards-grid" style="display: none;"></div>
+
+        <p class="tape-note">Rare mixes. Pirate recordings. Untold stories.</p>
+      </section>
+
+      <!-- CASSETTE PLAYER DECK & TELEMETRY -->
+      <div class="hero-right">
+        <div class="cassette-player">
+          <!-- Header row -->
+          <div class="cassette-header">
+            <div class="cassette-status">
+              <div class="cassette-status-row"><span class="c-dot red"></span> REC</div>
+              <div class="cassette-status-row"><span class="c-dot green"></span> LIVE</div>
+              <div class="cassette-status-row"><span class="c-dot green"></span> SIGNAL LOCK</div>
+            </div>
+            <div>
+              <div class="cassette-freq" id="cassette-freq-display">88.9 FM<small>LDN MHz</small></div>
+            </div>
+          </div>
+
+          <!-- Tape Parts Selector -->
+          <div class="tape-parts-selector" id="tape-parts-selector" aria-label="Tape Parts Selection">
+            <button class="tape-part-btn active" data-part="1" aria-label="Tape Part 1" aria-pressed="true">PART
+              1</button>
+            <button class="tape-part-btn" data-part="2" aria-label="Tape Part 2" aria-pressed="false">PART 2</button>
+            <button class="tape-part-btn" id="tape-part-btn-3" data-part="3" style="display:none;"
+              aria-label="Tape Part 3" aria-pressed="false">PART 3</button>
+          </div>
+
+          <!-- Cassette Assembly (VU Meters + Tape) -->
+          <div class="cassette-deck-assembly">
+            <!-- Left and Right Vertical VU Meters -->
+            <div class="stereo-vu-meters">
+              <div class="vu-meter" id="vu-meter-left">
+                <div class="vu-segment vu-peak"></div>
+                <div class="vu-segment vu-peak"></div>
+                <div class="vu-segment vu-high"></div>
+                <div class="vu-segment vu-high"></div>
+                <div class="vu-segment vu-mid"></div>
+                <div class="vu-segment vu-mid"></div>
+                <div class="vu-segment vu-low"></div>
+                <div class="vu-segment vu-low"></div>
+                <div class="vu-segment vu-low"></div>
+                <div class="vu-segment vu-low"></div>
+              </div>
+              <div class="vu-meter" id="vu-meter-right">
+                <div class="vu-segment vu-peak"></div>
+                <div class="vu-segment vu-peak"></div>
+                <div class="vu-segment vu-high"></div>
+                <div class="vu-segment vu-high"></div>
+                <div class="vu-segment vu-mid"></div>
+                <div class="vu-segment vu-mid"></div>
+                <div class="vu-segment vu-low"></div>
+                <div class="vu-segment vu-low"></div>
+                <div class="vu-segment vu-low"></div>
+                <div class="vu-segment vu-low"></div>
+              </div>
+            </div>
+
+            <!-- Tape Pocket Window -->
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column;">
+              <div class="cassette-tape-area">
+                <!-- Mechanical Tape Door Lid overlay -->
+                <div class="tape-door-lid" id="tape-door-lid">
+                  <div class="door-glass-reflection"></div>
+                  <span class="door-brand">BLACK BUDDHA FM</span>
+                  <div class="tape-door-window-cutout"></div>
+                </div>
+
+                <!-- Animated Cassette Tape Body -->
+                <div class="cassette-tape-wrap slide-in" id="cassette-tape-wrap">
+                  <div class="cassette-ep-info"
+                    style="display: flex; justify-content: space-between; font-size: 8px; font-family: monospace; opacity: 0.8; margin-bottom: 2px; color: var(--theme-primary);">
+                    <span id="cassette-ep-label">EP 01</span>
+                    <span id="cassette-genre-label">JUNGLE</span>
+                  </div>
+                  <div class="cassette-track-name" id="cassette-title-label"
+                    style="font-family:'Bebas Neue', sans-serif; font-size: 14px; letter-spacing: 0.05em; text-align: center; margin-bottom: 6px; color:#fff; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                    Original Nuttah Shockwave</div>
+
+                  <div class="cassette-reels">
+                    <div class="reel" id="reel-left">
+                      <div class="spoke-lines"></div>
+                    </div>
+                    <div
+                      style="display:flex;flex-direction:column;align-items:center;gap:2px;z-index:2; font-family: monospace; font-size: 8px;">
+                      <div class="cassette-label" style="color: var(--neon-green); font-weight: bold;">BBFM</div>
+                      <div class="cassette-counter" id="cassette-counter">000000</div>
+                      <div class="cassette-side" id="cassette-side">A · C60</div>
+                    </div>
+                    <div class="reel" id="reel-right" style="animation-direction:reverse">
+                      <div class="spoke-lines"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Transport controls -->
+          <div class="tape-transport-panel" aria-label="Tape Transport Controls">
+            <button class="transport-btn" id="t-btn-rew" title="Rewind 30s" aria-label="Rewind 30 seconds"
+              aria-pressed="false">
+              <span class="btn-phys"></span>
+              <span class="btn-cap">REW</span>
+            </button>
+            <button class="transport-btn" id="t-btn-ffw" title="Fast Forward 30s" aria-label="Fast Forward 30 seconds"
+              aria-pressed="false">
+              <span class="btn-phys"></span>
+              <span class="btn-cap">FF</span>
+            </button>
+            <button class="transport-btn" id="t-btn-play" title="Play" aria-label="Play tape" aria-pressed="false">
+              <span class="btn-phys"></span>
+              <span class="btn-cap">PLAY</span>
+            </button>
+            <button class="transport-btn" id="t-btn-pause" title="Pause" aria-label="Pause tape" aria-pressed="false">
+              <span class="btn-phys"></span>
+              <span class="btn-cap">PAUSE</span>
+            </button>
+            <button class="transport-btn" id="t-btn-stop" title="Stop" aria-label="Stop tape" aria-pressed="false">
+              <span class="btn-phys"></span>
+              <span class="btn-cap">STOP</span>
+            </button>
+            <button class="transport-btn" id="t-btn-eject" title="Eject Tape" aria-label="Eject tape"
+              aria-pressed="false">
+              <span class="btn-phys"></span>
+              <span class="btn-cap">EJECT</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- NOW TRANSMITTING (Repositioned next to/under cassette-player) -->
+        <div class="now-transmitting">
+          <div class="now-tx-label">NOW TRANSMITTING</div>
+          <div class="now-tx-bar">
+            <div class="now-tx-thumb">
+              <div class="now-tx-thumb-bg"></div>
+              <div class="now-tx-thumb-text" id="now-tx-label-mini">EP 01<br>JUNGLE</div>
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <div class="now-tx-info">
+                <h3 id="ep-title-custom" style="font-size: 16px; margin-bottom: 2px;">EP 01 — JUNGLE</h3>
+                <p id="now-tx-title-p" style="font-size: 10px; margin-bottom: 4px;">Original Nuttah Shockwave</p>
+                <div class="now-tx-dj"
+                  style="font-family: monospace; font-size: 9px; margin-top: 4px; color: var(--neon-green);">
+                  HOST: <span id="now-tx-dj-name" style="color: #fff; font-weight: bold;">DJ President Bailey</span>
+                </div>
+                <p id="now-tx-dj-bio"
+                  style="font-family: monospace; font-size: 8px; color: var(--on-surface-variant); margin-top: 2px; line-height: 1.3;">
+                  Original London breakbeat selector holding down the towers since '92. Straight dubplates.</p>
+              </div>
+              <div class="now-tx-waveform" style="margin-top:8px">
+                <div class="waveform" id="hero-wave" style="max-width: 100%; height: 32px; margin-bottom: 0;">
+                  <div class="wave-bar"></div>
+                  <div class="wave-bar"></div>
+                  <div class="wave-bar"></div>
+                  <div class="wave-bar"></div>
+                  <div class="wave-bar"></div>
+                  <div class="wave-bar"></div>
+                  <div class="wave-bar"></div>
+                  <div class="wave-bar"></div>
+                  <div class="wave-bar"></div>
+                  <div class="wave-bar"></div>
+                  <div class="wave-bar"></div>
+                  <div class="wave-bar"></div>
+                  <div class="wave-bar"></div>
+                  <div class="wave-bar"></div>
+                  <div class="wave-bar"></div>
+                  <div class="wave-bar"></div>
+                </div>
+              </div>
+              <div class="progress-bar" style="margin-top: 6px;">
+                <div class="progress-fill" id="now-tx-progress-fill"></div>
+              </div>
+            </div>
+            <div class="now-tx-timer" id="now-tx-timer-display" style="font-size: 11px;">
+              00:00<br>
+              <small>/ 00:00</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BROADCAST SCHEDULE & TRANSMISSION CENTRE -->
+    <section class="schedule-section" id="schedule">
+      <div class="section-inner">
+        <div class="section-header-custom">
+          <span class="section-title-custom">Broadcast Schedule & Transmission Centre</span>
+        </div>
+        <div class="schedule-grid">
+          <!-- Left Column: Countdown & Email sign up -->
+          <div class="schedule-monitor">
+            <div class="monitor-screen">
+              <div class="monitor-header">
+                <span class="monitor-signal-lock">[ SIGNAL LOCK ACTIVE ]</span>
+                <span class="monitor-location">LDN_RELAY_GRID</span>
+              </div>
+              <div class="monitor-body">
+                <div class="system-time">
+                  SYS TIME: <span id="schedule-sys-time">12:00:00</span> BST
+                </div>
+                <div class="next-show-box">
+                  <div class="monitor-label">NEXT TRANSMISSION:</div>
+                  <div class="monitor-val" id="schedule-next-show-name">EP 01 - Jungle Archives</div>
+                </div>
+                <div class="countdown-timer-wrap">
+                  <div class="monitor-label">SIGNAL BROADCAST IN:</div>
+                  <div class="countdown-timer" id="schedule-countdown-timer">
+                    <span class="countdown-part">00<small>H</small></span> :
+                    <span class="countdown-part">00<small>M</small></span> :
+                    <span class="countdown-part">00<small>S</small></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Email Signup Form inside the Monitor Terminal -->
+            <div class="subscription-form-wrap">
+              <p class="signup-desc">Subscribe to our signal directory for direct notifications of new episode drops.
+              </p>
+              <form class="signup-form" id="signal-signup-form"
+                onsubmit="event.preventDefault(); handleSignalSignup();">
+                <div class="signup-input-group">
+                  <input type="email" id="signup-email-input" class="signup-input" placeholder="ENTER EMAIL ADDRESS..."
+                    required aria-label="Email Address for newsletter">
+                  <button type="submit" class="signup-submit-btn">SUBSCRIBE TO SIGNAL</button>
+                </div>
+                <div id="signup-response-msg" class="signup-response" aria-live="polite"></div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Right Column: Weekly Grid -->
+          <div class="schedule-table-wrap">
+            <div class="schedule-table">
+              <div class="schedule-row header-row">
+                <span>DAY</span>
+                <span>TIME (BST)</span>
+                <span>TRANSMISSION</span>
+                <span>HOST</span>
+              </div>
+              <div class="schedule-row" data-day="1">
+                <span class="day-label">MON</span>
+                <span>20:00 - 22:00</span>
+                <span>Jungle Archives (EP 01)</span>
+                <span>DJ President Bailey</span>
+              </div>
+              <div class="schedule-row" data-day="3">
+                <span class="day-label">WED</span>
+                <span>19:00 - 21:00</span>
+                <span>UK Garage Special (EP 03)</span>
+                <span>DJ President Bailey</span>
+              </div>
+              <div class="schedule-row" data-day="5">
+                <span class="day-label">FRI</span>
+                <span>21:00 - 23:00</span>
+                <span>Grime Eskimo Hour (EP 04)</span>
+                <span>DJ President Bailey</span>
+              </div>
+              <div class="schedule-row" data-day="6">
+                <span class="day-label">SAT</span>
+                <span>22:00 - 02:00</span>
+                <span>Live Pirate Radio Clash (EP 09)</span>
+                <span>DJ President Bailey</span>
+              </div>
+              <div class="schedule-row" data-day="0">
+                <span class="day-label">SUN</span>
+                <span>18:00 - 20:00</span>
+                <span>Dubstep Roots Session (EP 05)</span>
+                <span>DJ President Bailey</span>
+              </div>
+            </div>
+            <p class="schedule-disclaimer">* All streams broadcast live on 88.9 FM London relay masts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAGAZINE ZONE -->
+    <section class="magazine-zone">
+      <div class="section-header-custom">
+        <span class="section-title-custom">Magazine Zone</span>
+      </div>
+      <div class="magazine-shelf">
+        <!-- Jungle EP01 -->
+        <div class="mag-card">
+          <div class="mag-cover plastic-wrapped">
+            <img src="images/Jungle Magazine.webp" alt="Jungle Magazine Cover" class="magazine-img" loading="lazy"
+              width="1089" height="1444">
+            <div class="mag-price-tag">£3.99</div>
+          </div>
+          <div class="mag-label">ISSUE 01 — JUNGLE</div>
+        </div>
+        <!-- D&B EP02 -->
+        <div class="mag-card">
+          <div class="mag-cover plastic-wrapped">
+            <img src="images/Drum n Bass Magazine.webp" alt="Drum & Bass Magazine Cover" class="magazine-img"
+              loading="lazy" width="1089" height="1444">
+            <div class="mag-price-tag">£3.99</div>
+          </div>
+          <div class="mag-label">ISSUE 02 — D&B</div>
+        </div>
+        <!-- Garage EP03 -->
+        <div class="mag-card">
+          <div class="mag-cover plastic-wrapped">
+            <img src="images/Garage Magazine.webp" alt="UK Garage Magazine Cover" class="magazine-img" loading="lazy"
+              width="1089" height="1444">
+            <div class="mag-price-tag">£3.99</div>
+          </div>
+          <div class="mag-label">ISSUE 03 — UKG</div>
+        </div>
+        <!-- Grime EP04 -->
+        <div class="mag-card">
+          <div class="mag-cover plastic-wrapped">
+            <img src="images/Grime magazine.webp" alt="Grime Magazine Cover" class="magazine-img" loading="lazy"
+              width="1089" height="1444">
+            <div class="mag-price-tag">£3.99</div>
+          </div>
+          <div class="mag-label">ISSUE 04 — GRIME</div>
+        </div>
+        <!-- Dubstep EP05 -->
+        <div class="mag-card">
+          <div class="mag-cover plastic-wrapped">
+            <img src="images/Dubstep Magazine .webp" alt="Dubstep Magazine Cover" class="magazine-img" loading="lazy"
+              width="1089" height="1444">
+            <div class="mag-price-tag">£3.99</div>
+          </div>
+          <div class="mag-label">ISSUE 05 — DUBSTEP</div>
+        </div>
+      </div>
+
+      <div class="magazine-shop-link-wrapper">
+        <a href="#" class="btn-outline" style="font-family: monospace; font-size:10px; padding:10px 20px;">MAGAZINE SHOP
+          →</a>
+      </div>
+    </section>
+
+    <!-- BASS TRANSIT TIMELINE -->
+    <section class="timeline-section" id="timeline">
+      <div class="section-header-custom">
+        <span class="section-title-custom">The Bass Transit Timeline</span>
+      </div>
+      <div class="timeline-track">
+        <div class="timeline-line"></div>
+        <div class="timeline-nodes">
+          <div class="t-node active" id="t-node-01">
+            <div class="t-dot"></div>
+            <div class="t-era">Jungle</div>
+            <div class="t-years">1991–1995</div>
+            <div class="t-artist">Goldie</div>
+          </div>
+          <div class="t-node" id="t-node-02">
+            <div class="t-dot"></div>
+            <div class="t-era">Drum &amp; Bass</div>
+            <div class="t-years">1993–1998</div>
+            <div class="t-artist">Roni Size</div>
+          </div>
+          <div class="t-node" id="t-node-03">
+            <div class="t-dot"></div>
+            <div class="t-era">UK Garage</div>
+            <div class="t-years">1996–2002</div>
+            <div class="t-artist">So Solid Crew</div>
+          </div>
+          <div class="t-node" id="t-node-04">
+            <div class="t-dot"></div>
+            <div class="t-era">Grime</div>
+            <div class="t-years">2003–2005</div>
+            <div class="t-artist">Wiley</div>
+          </div>
+          <div class="t-node" id="t-node-05">
+            <div class="t-dot"></div>
+            <div class="t-era">Dubstep</div>
+            <div class="t-years">2003–2008</div>
+            <div class="t-artist">Skream</div>
+          </div>
+          <div class="t-node" id="t-node-06">
+            <div class="t-dot"></div>
+            <div class="t-era">Bassline</div>
+            <div class="t-years">2002–2008</div>
+            <div class="t-artist">T2</div>
+          </div>
+          <div class="t-node" id="t-node-07">
+            <div class="t-dot"></div>
+            <div class="t-era">UK Funky</div>
+            <div class="t-years">2006–2012</div>
+            <div class="t-artist">Crazy Cousinz</div>
+          </div>
+          <div class="t-node" id="t-node-08">
+            <div class="t-dot"></div>
+            <div class="t-era">Road Rap</div>
+            <div class="t-years">2007–2016</div>
+            <div class="t-artist">Giggs</div>
+          </div>
+          <div class="t-node" id="t-node-09">
+            <div class="t-dot"></div>
+            <div class="t-era">UK Drill</div>
+            <div class="t-years">2014–2023</div>
+            <div class="t-artist">Headie One</div>
+          </div>
+          <div class="t-node" id="t-node-10">
+            <div class="t-dot"></div>
+            <div class="t-era">Afroswing</div>
+            <div class="t-years">2015–Present</div>
+            <div class="t-artist">J Hus</div>
+          </div>
+        </div>
+      </div>
+      <p class="timeline-note">Mapping the evolution of Black British bass culture.</p>
+    </section>
+
+    <!-- FOOTER GRID -->
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>Bass Transit Network</h3>
+        <p>Explore the routes, connections and communities that built the culture.</p>
+        <span class="btn-outline" style="font-family: monospace; font-size:9px; padding:8px 14px;">VIEW
+          NETWORK MAP →</span>
+      </div>
+      <div class="footer-col">
+        <h3>Support the Archive</h3>
+        <p>Help preserve the sounds and stories for future generations.</p>
+        <span class="btn-primary"
+          style="font-family: monospace; font-size:9px; padding:10px 16px; width:fit-content; cursor:pointer;">SUPPORT
+          NOW</span>
+      </div>
+      <div class="footer-col">
+        <h3>Follow the Signal</h3>
+        <p>Black Buddha FM. Broadcasting to the Bass Transit Network.</p>
+        <div class="social-icons">
+          <div class="s-icon">📷</div>
+          <div class="s-icon">✕</div>
+          <div class="s-icon">▶</div>
+          <div class="s-icon">☁</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-bar">
+    <span>© 2026 BLACK BUDDHA FM</span>
+    <div class="footer-links">
+      <a href="#">Contact</a>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+    </div>
+  </footer>
+
+  <!-- Mock elements to satisfy references in player.js that are visually omitted on this page -->
+  <div style="display: none;">
+    <div id="tuner-display"></div>
+    <div id="tuner-ticks"></div>
+    <div id="tuner-stations-container"></div>
+    <div id="tuner-needle"></div>
+    <div id="tuner-strength"></div>
+    <div id="gain-knob"></div>
+    <div id="knob-line"></div>
+    <div id="ep-badge"></div>
+    <div id="stat-length"></div>
+    <div id="stat-genre"></div>
+    <div id="stat-location"></div>
+    <div id="controls-container"></div>
+    <div id="magazine-cover-mount"></div>
+  </div>
+
+  <script src="player.js" defer></script>
+
+  <script>
+    // ─── Custom JavaScript for shelf, progress sync, and click handling ───
+
+    window.addEventListener('load', () => {
+      distributeCassettes();
+      syncFrequenciesActiveState();
+    });
+
+    // Distribute cassettes onto two separate shelf row elements dynamically
+    function distributeCassettes() {
+      const sourceGrid = document.getElementById('cards-grid');
+      const dest1 = document.getElementById('cards-grid-1');
+      const dest2 = document.getElementById('cards-grid-2');
+      if (sourceGrid && dest1 && dest2) {
+        const cards = Array.from(sourceGrid.querySelectorAll('.cassette-spine'));
+        const midpoint = Math.ceil(cards.length / 2);
+        cards.forEach((card, index) => {
+          if (index < midpoint) {
+            dest1.appendChild(card);
+          } else {
+            dest2.appendChild(card);
+          }
+        });
+      }
+    }
+
+    // Override the shelf highlighting mechanism in player.js to scan both shelf grids
+    window.updateShelfHighlight = function () {
+      if (!window.activeStation) return;
+      document.querySelectorAll('.tape-shelf-row .cassette-spine').forEach(spine => {
+        const label = spine.getAttribute('aria-label');
+        if (label && label.includes(window.activeStation.title)) {
+          spine.classList.remove('dimmed');
+          spine.classList.add('active-tape');
+        } else {
+          spine.classList.remove('active-tape');
+          spine.classList.add('dimmed');
+        }
+      });
+    };
+
+    // Fast-tuning method bound to frequencies list clicks
+    window.tuneToFreq = function (freq) {
+      if (typeof initAudio === 'function') initAudio();
+      if (window.audioCtx) window.audioCtx.resume();
+      if (typeof animateTunerTo === 'function') animateTunerTo(freq);
+
+      // Smooth scroll to top player when clicked
+      document.getElementById('player')?.scrollIntoView({ behavior: 'smooth' });
+    };
+
+    // Sync original station UI changes to timeline nodes, frequencies list, and ticker headings
+    const originalUpdateUIForStation = window.updateUIForStation;
+    window.updateUIForStation = function (station) {
+      if (typeof originalUpdateUIForStation === 'function') {
+        originalUpdateUIForStation(station);
+      }
+
+      // Update frequency list visual states
+      document.querySelectorAll('.freq-row').forEach(row => {
+        const rowFreq = parseFloat(row.getAttribute('data-freq'));
+        const isCurrent = Math.abs(rowFreq - station.freq) < 0.05;
+
+        const hzEl = row.querySelector('.freq-hz');
+        const genreEl = row.querySelector('.freq-genre');
+        const statusEl = row.querySelector('.freq-status');
+        const waveEl = row.querySelector('.freq-wave');
+
+        if (isCurrent) {
+          row.classList.add('active');
+          if (hzEl) hzEl.classList.add('active');
+          if (genreEl) genreEl.classList.add('active');
+          if (statusEl) {
+            statusEl.classList.add('active');
+            statusEl.textContent = 'ON AIR';
+          }
+          if (waveEl) waveEl.classList.add('active');
+        } else {
+          row.classList.remove('active');
+          if (hzEl) hzEl.classList.remove('active');
+          if (genreEl) genreEl.classList.remove('active');
+          if (statusEl) {
+            statusEl.classList.remove('active');
+            statusEl.textContent = 'LOCKED';
+          }
+          if (waveEl) waveEl.classList.remove('active');
+        }
+      });
+
+      // Update timeline nodes visual states
+      document.querySelectorAll('.t-node').forEach(node => {
+        if (node.id === 't-node-' + station.epNum) {
+          node.classList.add('active');
+        } else {
+          node.classList.remove('active');
+        }
+      });
+
+      // Update genre label in ticker bar
+      const tickerGenre = document.getElementById('ticker-genre');
+      if (tickerGenre) tickerGenre.textContent = station.genre;
+
+      // Update now-transmitting mini visual thumb label
+      const miniLabel = document.getElementById('now-tx-label-mini');
+      if (miniLabel) {
+        miniLabel.innerHTML = `EP ${station.epNum}<br>${station.genre}`;
+      }
+
+      // Update now-transmitting descriptions
+      const descPara = document.getElementById('now-tx-title-p');
+      if (descPara) {
+        const cleanTitle = station.title.includes(':')
+          ? station.title.split(':').slice(1).join(':').trim()
+          : station.title.split(/[\u2013\u2014-]/).slice(1).join('-').trim();
+        descPara.textContent = cleanTitle;
+      }
+
+      // Update simple cassette frequency indicator
+      const cassetteFreqDisp = document.getElementById('cassette-freq-display');
+      if (cassetteFreqDisp) {
+        cassetteFreqDisp.innerHTML = `${station.freq.toFixed(1)} FM<small>LDN MHz</small>`;
+      }
+    };
+
+    // Synchronize the standalone "Now Transmitting" timer and progress fader with active audio
+    setInterval(() => {
+      const audio = window.audioEl;
+      const timeDisplay = document.getElementById('now-tx-timer-display');
+      const progressFill = document.getElementById('now-tx-progress-fill');
+
+      // formatTime helper is defined globally in player.js
+      if (audio && !isNaN(audio.duration) && audio.duration > 0 && typeof formatTime === 'function') {
+        const elapsed = audio.currentTime;
+        const duration = audio.duration;
+        const pct = (elapsed / duration) * 100;
+
+        if (timeDisplay) {
+          timeDisplay.innerHTML = `${formatTime(elapsed)}<br><small>/ ${formatTime(duration)}</small>`;
+        }
+        if (progressFill) {
+          progressFill.style.width = `${pct}%`;
+        }
+
+        // Sync custom simple tape cassette reel counter with elapsed seconds format
+        const counterEl = document.getElementById('cassette-counter');
+        if (counterEl) {
+          const formatted = formatTime(elapsed).replace(':', '');
+          counterEl.textContent = formatted.padStart(6, '0');
+        }
+      }
+    }, 250);
+
+    function syncFrequenciesActiveState() {
+      if (window.activeStation) {
+        window.updateUIForStation(window.activeStation);
+      }
+    }
+  </script>
+
+  <!-- PERSISTENT MINI-PLAYER -->
+  <div class="persistent-mini-player" id="persistent-player" aria-label="Persistent Mini Player"
+    style="transform: translateY(100%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); position: fixed; bottom: 0; left: 0; right: 0; z-index: 999; background: rgba(5, 7, 10, 0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 2px solid var(--theme-primary); padding: 12px 24px; box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.8); display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+    <div class="mini-player-inner"
+      style="display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 1400px; margin: 0 auto; gap: 16px; flex-wrap: wrap;">
+      <div class="mini-info" style="display: flex; align-items: center; gap: 10px; min-width: 250px;">
+        <span class="mini-ep" id="mini-player-ep"
+          style="font-family: 'Bebas Neue', sans-serif; font-size: 14px; color: var(--theme-primary); background: rgba(var(--theme-primary-rgb), 0.1); border: 1px solid var(--theme-primary); padding: 2px 6px; border-radius: 2px; letter-spacing: 0.05em;">EP
+          01</span>
+        <span class="mini-genre" id="mini-player-genre"
+          style="font-family: 'Bebas Neue', sans-serif; font-size: 14px; color: #fff; letter-spacing: 0.05em;">JUNGLE</span>
+        <span class="mini-title-sep" style="color: var(--on-surface-variant);">·</span>
+        <span class="mini-title" id="mini-player-title"
+          style="font-family: monospace; font-size: 11px; color: var(--bright-silver); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 300px;">Original
+          Nuttah Shockwave</span>
+      </div>
+
+      <div class="mini-controls" style="display: flex; align-items: center; gap: 8px;">
+        <button class="mini-control-btn" id="mini-btn-prev" aria-label="Previous Episode" title="Previous Episode"
+          style="background: none; border: 1px solid rgba(var(--theme-primary-rgb), 0.3); color: #fff; font-family: monospace; font-size: 10px; padding: 6px 12px; cursor: pointer; border-radius: 4px; font-weight: bold;">PREV</button>
+        <button class="mini-control-btn mini-play-btn" id="mini-btn-play-pause" aria-label="Play/Pause"
+          title="Play/Pause"
+          style="background: var(--theme-primary); border: none; color: #000; font-family: 'Bebas Neue', sans-serif; font-size: 14px; padding: 6px 18px; cursor: pointer; border-radius: 4px; font-weight: bold; letter-spacing: 0.05em; min-width: 80px;">PLAY</button>
+        <button class="mini-control-btn" id="mini-btn-next" aria-label="Next Episode" title="Next Episode"
+          style="background: none; border: 1px solid rgba(var(--theme-primary-rgb), 0.3); color: #fff; font-family: monospace; font-size: 10px; padding: 6px 12px; cursor: pointer; border-radius: 4px; font-weight: bold;">NEXT</button>
+      </div>
+
+      <div class="mini-progress-block"
+        style="flex: 1; min-width: 200px; display: flex; align-items: center; gap: 12px;">
+        <div class="mini-progress-track" id="mini-progress-track" aria-label="Audio progress tracker"
+          style="flex: 1; height: 6px; background: #14161d; border-radius: 3px; cursor: pointer; position: relative;">
+          <div class="mini-progress-fill" id="mini-progress-fill"
+            style="width: 0%; height: 100%; background: var(--theme-primary); border-radius: 3px; box-shadow: 0 0 8px var(--theme-primary);">
+          </div>
+        </div>
+        <span class="mini-timer" id="mini-player-timer"
+          style="font-family: monospace; font-size: 10px; color: var(--on-surface-variant); white-space: nowrap;">00:00
+          / 00:00</span>
+      </div>
+
+      <div class="mini-waveform-wrap" style="width: 120px; height: 24px; display: flex; align-items: flex-end;">
+        <div class="waveform mini-waveform" id="mini-wave"
+          style="display: flex; align-items: flex-end; gap: 2px; height: 100%; width: 100%; margin-bottom: 0;">
+          <div class="wave-bar" style="flex: 1; background: var(--neon-green); min-height: 2px; height: 2px;"></div>
+          <div class="wave-bar" style="flex: 1; background: var(--neon-green); min-height: 2px; height: 2px;"></div>
+          <div class="wave-bar" style="flex: 1; background: var(--neon-green); min-height: 2px; height: 2px;"></div>
+          <div class="wave-bar" style="flex: 1; background: var(--neon-green); min-height: 2px; height: 2px;"></div>
+          <div class="wave-bar" style="flex: 1; background: var(--neon-green); min-height: 2px; height: 2px;"></div>
+          <div class="wave-bar" style="flex: 1; background: var(--neon-green); min-height: 2px; height: 2px;"></div>
+          <div class="wave-bar" style="flex: 1; background: var(--neon-green); min-height: 2px; height: 2px;"></div>
+          <div class="wave-bar" style="flex: 1; background: var(--neon-green); min-height: 2px; height: 2px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Accessibility Live Announcer -->
+  <div id="a11y-announcer" class="sr-only" aria-live="polite"
+    style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0;">
+  </div>
+
+</body>
+
+</html>
